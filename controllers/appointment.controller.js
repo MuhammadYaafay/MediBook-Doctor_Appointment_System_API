@@ -3,7 +3,7 @@ const pool = require("../config/db");
 const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
 
 const DOMAIN = process.env.DOMAIN;
-console.log("DOMAIN:", process.env.DOMAINN);
+console.log("DOMAIN:", process.env.DOMAIN);
 
 const createAppointment = async (req, res) => {
   try {

@@ -3,6 +3,7 @@ const {
   register,
   login,
   getProfile,
+  logout
 } = require("../controllers/auth.controller");
 const { verifyToken } = require("../middlewares/auth.middleware");
 const {
@@ -15,5 +16,6 @@ const router = express.Router();
 router.post("/register", regiserValidation, register);
 router.post("/login", loginValidation, login);
 router.get("/profile", verifyToken, getProfile);
+router.post("/logout", verifyToken, logout);
 
 module.exports = router;

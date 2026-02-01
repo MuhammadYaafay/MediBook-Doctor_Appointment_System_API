@@ -101,20 +101,21 @@ const login = async (req, res) => {
         `SELECT * FROM doctors WHERE user_id = ?`,
         [user.id]
       );
-    
+
       if (doctors.length === 0) {
         return res.status(400).json({ message: "Doctor record not found" });
       }
-    
+
       const doctor = doctors[0];
-    
+
       if (doctor.is_approved === 0) {
-        return res.status(403).json({ message: "Doctor account is pending approval by admin" });
+        return res
+          .status(403)
+          .json({ message: "Doctor account is pending approval by admin" });
       }
-    
+
       doctorDetails = doctor;
     }
-    
 
     //generate jwt
     const token = jwt.sign(
@@ -187,8 +188,20 @@ const getProfile = async (req, res) => {
   }
 };
 
+const logout = async (req, res) => {
+  try {
+    console.log(`User ${req.user.id} logged out`);
+    // No need to remove token on server (client handles that)
+    res.status(200).json({ message: "Logged out successfully" });
+  } catch (error) {
+    console.error(error.message);
+    res.status(500).json({ message: "Server error" });
+  }
+};
+
 module.exports = {
   register,
   login,
   getProfile,
+  logout,
 };

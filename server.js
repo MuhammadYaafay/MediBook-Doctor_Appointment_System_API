@@ -6,9 +6,9 @@ const authRoutes = require("./routes/auth.routes.js");
 const doctorRoutes = require("./routes/doctor.routes.js");
 const appointmentRoutes = require("./routes/appointment.routes.js");
 
+const app = express();
 dotenv.config();
 
-const app = express();
 const PORT = process.env.PORT || 5000;
 
 //Middlewares
