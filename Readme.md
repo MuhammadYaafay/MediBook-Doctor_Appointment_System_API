@@ -1,151 +1,71 @@
-# MediBook - Doctor Appointment System API
+# MediBook: Doctor Appointment System API
 
-A RESTful API for managing doctor appointments, built with Node.js, Express, and MySQL. This API powers the MediBook platform, enabling patients to book appointments with doctors and administrators to manage the system.
+REST API for a doctor appointment platform. Patients browse approved doctors and book appointments with online payment. Doctors manage their profile and appointment status. Admins approve doctors and oversee users and bookings.
+
+The matching front end is in [MediBook-Doctor_Appointment_System_UI](https://github.com/MuhammadYaafay/MediBook-Doctor_Appointment_System_UI).
 
 ## Features
 
-- **User Authentication**: Secure JWT-based authentication system
-- **Role-based Access Control**: Different access levels for patients, doctors, and administrators
-- **Appointment Management**: Schedule, view, and manage medical appointments
-- **Doctor Profiles**: Detailed doctor information and availability
-- **Payment Integration**: Support for multiple payment gateways (Stripe, Razorpay)
-- **Data Validation**: Input validation using express-validator
-- **Environment Configuration**: Easy configuration using environment variables
+- Registration and login with JWT authentication and bcrypt password hashing
+- Three roles: patient, doctor, admin, enforced by middleware
+- Doctor listing and profile pages, with profile updates for doctors (image upload via Cloudinary)
+- Appointment booking, listing and cancellation
+- Stripe Checkout payment flow with payment verification
+- Admin dashboard stats, doctor approval, user list, appointment list and cancellation
+- Request validation with express-validator
 
-## Tech Stack
+## Tech stack
 
-- **Backend**: Node.js, Express
-- **Database**: MySQL with Sequelize ORM
-- **Authentication**: JWT (JSON Web Tokens)
-- **Payment Processing**: Stripe, Razorpay
-- **Security**: bcryptjs for password hashing, CORS, environment variables
-- **Development**: Nodemon for hot-reloading
+Node.js, Express 5, MySQL (mysql2 with plain SQL queries), JWT, bcryptjs, Stripe, Cloudinary, dotenv.
 
-## Prerequisites
+## Screenshots
 
-- Node.js (v14 or higher)
-- MySQL (v5.7 or higher)
-- npm or yarn
+_Screenshots and a short demo video will be added here._
 
-## Installation
+## Run it locally
 
-1. Clone the repository:
-   ```bash
-   git clone [repository-url]
-   cd MediBook-Doctor_Appointment_System_API
-   ```
+Prerequisites: Node.js 18+ and MySQL 8.
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Set up environment variables:
-   - Create a `.env` file in the root directory
-   - Copy the contents from `.env.example` (if available) and update with your configuration
-   - Required environment variables:
-     ```
-     PORT=5000
-     DB_HOST=localhost
-     DB_USER=your_db_user
-     DB_PASS=your_db_password
-     DB_NAME=medibook_db
-     JWT_SECRET=your_jwt_secret
-     JWT_EXPIRES_IN=30d
-     STRIPE_SECRET_KEY=your_stripe_secret_key
-     RAZORPAY_KEY_ID=your_razorpay_key_id
-     RAZORPAY_SECRET=your_razorpay_secret
-     ```
-
-4. Database setup:
-   - Create a MySQL database
-   - Run database migrations:
-     ```bash
-     npx sequelize-cli db:migrate
-     ```
-   - (Optional) Seed initial data:
-     ```bash
-     npx sequelize-cli db:seed:all
-     ```
-
-## Running the Application
-
-1. Start the development server:
-   ```bash
-   npm run dev
-   ```
-
-2. The API will be available at `http://localhost:5000`
-
-## API Endpoints
-
-### Authentication
-- `POST /api/auth/register` - Register a new user
-- `POST /api/auth/login` - User login
-- `POST /api/auth/refresh-token` - Refresh access token
-
-### Admin
-- `GET /api/admin/users` - Get all users (Admin only)
-- `GET /api/admin/doctors` - Get all doctors
-- `POST /api/admin/doctors` - Add a new doctor
-- `PUT /api/admin/doctors/:id` - Update doctor information
-- `DELETE /api/admin/doctors/:id` - Remove a doctor
-
-### Doctors
-- `GET /api/doctor/profile` - Get doctor profile
-- `PUT /api/doctor/profile` - Update doctor profile
-- `GET /api/doctor/appointments` - Get doctor's appointments
-- `PUT /api/doctor/appointments/:id` - Update appointment status
-
-### Appointments
-- `GET /api/appointments` - Get all appointments (filterable)
-- `POST /api/appointments` - Book a new appointment
-- `GET /api/appointments/:id` - Get appointment details
-- `PUT /api/appointments/:id` - Update appointment
-- `DELETE /api/appointments/:id` - Cancel appointment
-
-## Environment Variables
-
-| Variable | Description | Required | Default |
-|----------|-------------|----------|---------|
-| PORT | Server port | No | 5000 |
-| DB_HOST | Database host | Yes | - |
-| DB_USER | Database user | Yes | - |
-| DB_PASS | Database password | Yes | - |
-| DB_NAME | Database name | Yes | - |
-| JWT_SECRET | Secret for JWT signing | Yes | - |
-| JWT_EXPIRES_IN | JWT expiration time | No | 30d |
-| STRIPE_SECRET_KEY | Stripe API secret key | No | - |
-| RAZORPAY_KEY_ID | Razorpay key ID | No | - |
-| RAZORPAY_SECRET | Razorpay secret key | No | - |
-
-## Error Handling
-
-The API follows RESTful conventions for error responses:
-
-```json
-{
-  "success": false,
-  "message": "Error message",
-  "error": {
-    "code": "ERROR_CODE",
-    "details": "Additional error details"
-  }
-}
+```bash
+git clone https://github.com/MuhammadYaafay/MediBook-Doctor_Appointment_System_API.git
+cd MediBook-Doctor_Appointment_System_API
+npm install
+cp .env.example .env   # then fill in your own values
 ```
 
-## Contributing
+Create a MySQL database, then run the schema in `migrations/2025-04-11-initial-setup.sql`. Optionally load `seeders/2025-04-11-initial-setup-seeder.sql` for sample rows (its passwords are placeholders, so register real users through the API to log in).
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+```bash
+npm run dev   # starts the API with nodemon
+```
 
-## License
+The server listens on `PORT` from your `.env`.
 
-This project is licensed under the ISC License - see the [LICENSE](LICENSE) file for details.
+## Environment variables
 
-## Support
+See `.env.example`. Never commit your real `.env`.
 
-For support, please open an issue in the GitHub repository or contact the maintainers.
+| Variable | Purpose |
+|---|---|
+| PORT | Server port |
+| DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME | MySQL connection |
+| JWT_SECRET_KEY | Secret used to sign JWTs |
+| STRIPE_SECRET_KEY, STRIPE_PUBLISHER_KEY, STRIPE_WEBHOOK_SECRET | Stripe payments |
+| CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET | Doctor image uploads |
+| ADMIN_EMAIL, ADMIN_USERNAME, ADMIN_PASSWORD | Admin account settings |
+| DOMAIN | Front-end URL used for payment redirects |
+
+## API overview
+
+Base path `/api`.
+
+| Area | Endpoints |
+|---|---|
+| Auth | `POST /auth/register`, `POST /auth/login`, `GET /auth/profile`, `POST /auth/logout` |
+| Doctors | `GET /doctor`, `GET /doctor/:id`, `PUT /doctor/profile`, `GET /doctor/appointments/list`, `PATCH /doctor/appointments/:id/status` |
+| Appointments | `POST /appointments/create`, `POST /appointments/verify-payment`, `GET /appointments/user`, `PATCH /appointments/:id/cancel` |
+| Admin (admin only) | `GET /admin/dashboard`, `GET /admin/doctors/pending`, `PATCH /admin/doctors/:id/approve`, `GET /admin/users`, `GET /admin/appointments`, `PATCH /admin/appointments/:id/cancel` |
+
+## Project note
+
+Built as a personal project to practise a layered Express API (routes, controllers, middleware, validation) with role-based access and payments.
